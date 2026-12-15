@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYED WALID ALI AMANAT — Solar PV & Electrical Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0E10',
+            obsidianCard: '#14161A',
+            alabaster: '#ECECE8',
+            vermilion: '#FF4D1C',
+            vermilionGlow: '#FF6B3D',
+            ink: '#121316',
+            mist: '#F5F5F7'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0D0E10;
+      color: #F5F5F7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0E10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF4D1C;
+      border-radius: 999px;
+    }
+
+    .tech-grid-dark {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    .tech-grid-light {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(18, 19, 22, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 19, 22, 0.06) 1px, transparent 1px);
+    }
+
+    /* Desktop Custom Reticle */
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-reticle {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        border: 1.5px solid #FF4D1C;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+        mix-blend-mode: difference;
+      }
+      .cursor-reticle.active {
+        width: 52px;
+        height: 52px;
+        background-color: rgba(255, 77, 28, 0.16);
+      }
+    }
+
+    /* Octagonal Portal Clip Path */
+    .octagon-frame {
+      clip-path: polygon(
+        29% 0%, 71% 0%,
+        100% 29%, 100% 71%,
+        71% 100%, 29% 100%,
+        0% 71%, 0% 29%
+      );
+    }
+
+    /* Bamboo & Bonsai Sway Animations */
+    @keyframes bambooSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    @keyframes bonsaiCanopyBreath {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.018) translateY(-3px); }
+    }
+    @keyframes emberPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 77, 28, 0.65)); }
+      50% { filter: drop-shadow(0 0 22px rgba(255, 77, 28, 0.98)); }
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .sway-bamboo-1 { transform-origin: bottom center; animation: bambooSway 5.5s ease-in-out infinite; }
+    .sway-bamboo-2 { transform-origin: bottom center; animation: bambooSway 6.8s ease-in-out infinite reverse; }
+    .sway-bamboo-3 { transform-origin: bottom center; animation: bambooSway 4.9s ease-in-out infinite 0.6s; }
+    .bonsai-canopy { transform-origin: center bottom; animation: bonsaiCanopyBreath 5s ease-in-out infinite; }
+    .ember-glow { animation: emberPulse 3s infinite ease-in-out; }
+    .animate-float { animation: subtleFloat 4.5s ease-in-out infinite; }
+
+    #preloader {
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #cv-print-area, #cv-print-area * { visibility: visible; }
+      #cv-print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-vermilion selection:text-white">
+
+  <!-- Custom Desktop Reticle -->
+  <div id="cursor-reticle" class="cursor-reticle hidden md:block"></div>
+
+  <!-- =====================================================================
+       PRELOADER / INTRO SPLASH (Katana Chevron Boot Sequence)
+  ====================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center px-6">
+    <div class="relative mb-8 flex flex-col items-center">
+      <svg width="76" height="46" viewBox="0 0 76 46" fill="none" xmlns="http://www.w3.org/2000/svg" class="ember-glow">
+        <path d="M8 36L28 12L68 38" stroke="#F5F5F7" stroke-width="4.5" stroke-linecap="square" />
+        <path d="M28 12L42 20.5" stroke="#FF4D1C" stroke-width="4.5" stroke-linecap="square" />
+        <rect x="25" y="9" width="6" height="6" fill="#FF4D1C" />
+      </svg>
+    </div>
+    <div class="w-full max-w-xs">
+      <div class="flex justify-between items-center font-mono text-[11px] tracking-widest text-mist/60 mb-2">
+        <span>FORGING GRID // W.A</span>
+        <span id="loader-percent" class="text-vermilion font-semibold">0%</span>
+      </div>
+      <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+        <div id="loader-bar" class="h-full bg-vermilion w-0 transition-all duration-150 ease-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING TOP NAVIGATION BAR
+  ====================================================================== -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 backdrop-blur-md bg-obsidian/80 border-b border-white/10 text-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#hero-act" class="flex items-center gap-3 group interactive-target">
+        <span class="w-8 h-8 rounded-lg bg-vermilion flex items-center justify-center text-white font-mono font-bold text-xs shadow-lg shadow-vermilion/30 group-hover:scale-105 transition-transform">
+          W//A
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight leading-none">
+            WalidAmanat<sup class="text-[10px] text-vermilion ml-0.5">©</sup>
+          </span>
+          <span class="font-mono text-[10px] opacity-60 tracking-widest uppercase mt-0.5 hidden sm:inline">
+            Solar PV &amp; Power Systems
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-xs tracking-wider uppercase">
+        <a href="#bamboo-bonsai-act" class="opacity-75 hover:opacity-100 hover:text-vermilion transition-colors interactive-target">
+          <span class="text-vermilion mr-1">01.</span>Competencies
+        </a>
+        <a href="#experience-act" class="opacity-75 hover:opacity-100 hover:text-vermilion transition-colors interactive-target">
+          <span class="text-vermilion mr-1">02.</span>Experience
+        </a>
+        <a href="#research-act" class="opacity-75 hover:opacity-100 hover:text-vermilion transition-colors interactive-target">
+          <span class="text-vermilion mr-1">03.</span>THz Research
+        </a>
+        <a href="#credentials-act" class="opacity-75 hover:opacity-100 hover:text-vermilion transition-colors interactive-target">
+          <span class="text-vermilion mr-1">04.</span>Credentials
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Synthesized Sound Toggle -->
+        <button id="sound-toggle-btn" onclick="toggleAudioEngine()" title="Toggle Katana & Ambient Chime Sound" class="px-3 py-2 rounded-full text-xs font-mono border border-current/20 hover:border-vermilion hover:text-vermilion transition-all flex items-center gap-1.5 interactive-target">
+          <span id="sound-indicator" class="w-2 h-2 rounded-full bg-mist/40"></span>
+          <span id="sound-label" class="hidden sm:inline">Sound Off</span>
+        </button>
+
+        <button onclick="openCvModal()" class="px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono font-medium border border-current/20 hover:border-vermilion hover:text-vermilion transition-all interactive-target">
+          CV Summary
+        </button>
+
+        <a href="#contact-act" class="px-4 sm:px-5 py-2 rounded-full text-xs font-mono font-semibold bg-vermilion text-white hover:bg-vermilionGlow shadow-md shadow-vermilion/25 transition-all interactive-target">
+          Hire Me
+        </a>
+      </div>
+    </div>
+
+    <div class="w-full h-[2px] bg-transparent">
+      <div id="global-scroll-bar" class="h-full bg-vermilion w-0"></div>
+    </div>
+  </header>
+
+  =====================================================================
+       ACT 1: DARK MODE HERO & MULTI-PHASE KATANA UNSHEATHING SCROLLYTELLING
+  ====================================================================== -->
+  <section id="hero-act" class="relative h-[265vh] bg-obsidian tech-grid-dark text-mist pt-16 sm:pt-20">
+    <!-- Sticky Viewport Container -->
+    <div class="sticky top-16 sm:top-20 h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] w-full overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-12 py-4 sm:py-6">
+
+      <!-- Ambient Ember & Petal Canvas -->
+      <canvas id="ember-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+      <!-- Phase 1 Subtle Crimson Bonsai Branch Silhouette (Fades out as you scroll) -->
+      <div id="hero-bonsai-bg" class="absolute inset-0 pointer-events-none flex items-center justify-center z-0 opacity-75 transition-opacity duration-300">
+        <svg viewBox="0 0 1200 650" class="w-full max-w-6xl h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="heroEmberGlow" cx="52%" cy="46%" r="36%">
+              <stop offset="0%" stop-color="#FF4D1C" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#8A1E08" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#0D0E10" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="620" cy="300" r="320" fill="url(#heroEmberGlow)" />
+          <!-- Gnarled Bonsai Branch -->
+          <path d="M260 540 C350 470, 410 420, 485 370 C545 330, 580 280, 675 245 C735 222, 810 215, 895 190" stroke="#24201E" stroke-width="18" stroke-linecap="round" />
+          <path d="M485 370 C455 310, 410 275, 345 250" stroke="#24201E" stroke-width="11" stroke-linecap="round" />
+          <path d="M615 280 C650 220, 695 175, 765 145" stroke="#24201E" stroke-width="9" stroke-linecap="round" />
+          <!-- Crimson-Orange Bonsai Foliage Clusters -->
+          <ellipse cx="345" cy="240" rx="75" ry="34" fill="#9E2A12" opacity="0.55" />
+          <ellipse cx="360" cy="232" rx="52" ry="22" fill="#FF4D1C" opacity="0.45" />
+          <ellipse cx="765" cy="145" rx="95" ry="40" fill="#9E2A12" opacity="0.55" />
+          <ellipse cx="780" cy="136" rx="68" ry="26" fill="#FF4D1C" opacity="0.5" />
+          <ellipse cx="905" cy="188" rx="85" ry="34" fill="#B83214" opacity="0.5" />
+          <ellipse cx="915" cy="180" rx="58" ry="20" fill="#FF6B3D" opacity="0.45" />
+        </svg>
+      </div>
+
+      <!-- Phase 3 Ukiyo-e / Painterly Storm-Cloud & Vermilion Sky Panoramic Banner (Opens at 55%+ scroll) -->
+      <div id="panoramic-sky-banner" class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-0 opacity-0 overflow-hidden z-[5] pointer-events-none border-y border-vermilion/40 shadow-[0_0_80px_rgba(255,77,28,0.25)]">
+        <svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ukiyoeSky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E354D" />
+              <stop offset="35%" stop-color="#D94E28" />
+              <stop offset="68%" stop-color="#F2853B" />
+              <stop offset="100%" stop-color="#22364A" />
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="420" fill="url(#ukiyoeSky)" />
+          <!-- Painterly Cumulus Cloud Formations -->
+          <g fill="#F4EDE2" opacity="0.92">
+            <circle cx="210" cy="130" r="85" />
+            <circle cx="290" cy="110" r="105" />
+            <circle cx="395" cy="135" r="80" />
+            <circle cx="1180" cy="120" r="95" />
+            <circle cx="1285" cy="100" r="115" />
+            <circle cx="1395" cy="130" r="85" />
+            <circle cx="790" cy="340" r="120" />
+            <circle cx="910" cy="355" r="105" />
+            <circle cx="660" cy="360" r="95" />
+          </g>
+          <!-- Warm Gold & Slate Cloud Shadows -->
+          <g fill="#E5C8A8" opacity="0.65">
+            <ellipse cx="300" cy="185" rx="190" ry="38" />
+            <ellipse cx="1290" cy="180" rx="210" ry="42" />
+            <ellipse cx="800" cy="390" rx="290" ry="45" />
+          </g>
+          <!-- Subtle Solar Grid Horizon Lines -->
+          <g stroke="#0D0E10" stroke-opacity="0.16" stroke-width="1.5">
+            <line x1="0" y1="210" x2="1600" y2="210" stroke-dasharray="10 10" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Top Header Metadata Row -->
+      <div class="relative z-20 max-w-7xl w-full mx-auto flex flex-col md:flex-row md:items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-vermilion mb-2">
+            <span class="w-2 h-2 rounded-full bg-vermilion animate-ping"></span>
+            <span>B.Sc. EEE (IIUC, 2026) // REMOTE · ON-SITE · HYBRID</span>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-none">
+              WALID
+            </h1>
+            <div class="font-mono text-[11px] sm:text-xs text-mist/80 flex flex-wrap items-center gap-x-3 gap-y-1 bg-white/[0.04] border border-white/10 rounded-xl px-3 py-1.5">
+              <span>Chittagong, Bangladesh</span>
+              <span class="text-vermilion">·</span>
+              <a href="tel:+8801889188000" class="hover:text-vermilion transition-colors">+880 1889-188000</a>
+              <span class="text-vermilion">·</span>
+              <a href="mailto:walidamanat07@gmail.com" class="hover:text-vermilion transition-colors">walidamanat07@gmail.com</a>
+              <span class="text-vermilion">·</span>
+              <a href="https://linkedin.com/in/walid-amanat-532550331" target="_blank" rel="noopener noreferrer" class="hover:text-vermilion transition-colors">LinkedIn: linkedin.com/in/walid-amanat-532550331</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-obsidianCard/90 border border-white/10 rounded-2xl p-3 backdrop-blur-md max-w-xs w-full md:w-auto">
+          <div class="flex items-center justify-between font-mono text-[10px] text-mist/55 uppercase tracking-wider mb-1">
+            <span>Katana Unsheath</span>
+            <span id="unsheath-state-label" class="text-vermilion font-bold">SHEATHED // 0%</span>
+          </div>
+          <p class="text-xs text-mist/80 leading-snug">
+            Solar PV, Substation CAD, DIALux evo &amp; MATLAB · IIUC (2026).
+          </p>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           CENTERPIECE: KINETIC DISPLAY TEXT + JAPANESE KATANA & SCABBARD
+      ================================================================== -->
+      <div class="relative z-20 my-auto w-full max-w-7xl mx-auto flex flex-col items-center justify-center select-none">
+
+        <!-- Giant Ghosted Kinetic Text ("Electrical and Electronic Engineer") -->
+        <div id="hero-kinetic-word" class="pointer-events-none text-center transition-all duration-150 px-2">
+          <span class="block font-display font-bold text-[6.6vw] sm:text-[5.2vw] lg:text-[4.3rem] tracking-tight leading-none text-white/[0.14] transition-all duration-200">
+            Electrical and Electronic Engineer
+          </span>
+        </div>
+
+        <!-- Detailed Multi-Layered Katana & Lacquered Scabbard (Saya) SVG -->
+        <div class="relative w-full max-w-5xl -mt-6 sm:-mt-12 lg:-mt-16 px-2">
+          <svg id="katana-assembly-svg" viewBox="0 0 1280 260" class="w-full h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Forged Tamahagane Steel Blade Gradient -->
+              <linearGradient id="katanaSteel" x1="120" y1="70" x2="940" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D4D8E0" />
+                <stop offset="30%" stop-color="#FFFFFF" />
+                <stop offset="65%" stop-color="#B8BEC9" />
+                <stop offset="100%" stop-color="#F5F5F7" />
+              </linearGradient>
+
+              <!-- Glowing Vermilion-Orange Hamon Temper Line -->
+              <linearGradient id="hamonEmber" x1="120" y1="100" x2="900" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF4D1C" stop-opacity="0.3" />
+                <stop offset="45%" stop-color="#FF4D1C" stop-opacity="1" />
+                <stop offset="85%" stop-color="#FFB347" stop-opacity="1" />
+                <stop offset="100%" stop-color="#FF4D1C" stop-opacity="0.8" />
+              </linearGradient>
+
+              <!-- Lacquered Scabbard Gradient -->
+              <linearGradient id="sayaLacquer" x1="80" y1="80" x2="880" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1A1B20" />
+                <stop offset="50%" stop-color="#101114" />
+                <stop offset="100%" stop-color="#22242B" />
+              </linearGradient>
+
+              <filter id="bladeEmberFilter" x="-20%" y="-40%" width="140%" height="180%">
+                <feGaussianBlur stdDeviation="7" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- KATANA BLADE + TSUBA + IVORY TSUKA HANDLE (Glides Upward & Right on Scroll) -->
+            <g id="katana-blade-group" transform="translate(0, 0)">
+              <!-- Glowing Hamon Plasma Aura -->
+              <path d="M125 99 Q520 112 895 103 L895 111 Q520 121 112 104 Z" fill="url(#hamonEmber)" filter="url(#bladeEmberFilter)" />
+
+              <!-- Curved Katana Steel Blade (Shinogi-zukuri profile with Kissaki tip) -->
+              <path d="M105 96 Q135 84 175 84 L898 84 L898 106 Q520 114 105 96 Z" fill="url(#katanaSteel)" />
+
+              <!-- Bo-Hi Fuller Groove -->
+              <path d="M195 90 L880 90" stroke="#7A808C" stroke-width="1.8" opacity="0.65" />
+
+              <!-- Wavy Hamon Temper Edge -->
+              <path d="M130 100 Q175 106 220 101 T310 102 T400 103 T490 104 T580 104 T670 104 T760 103 T885 103" stroke="#FF4D1C" stroke-width="2" fill="none" />
+
+              <!-- Habaki (Gold Blade Collar) -->
+              <rect x="886" y="82" width="16" height="26" rx="2" fill="#D98A2B" stroke="#78460E" stroke-width="1" />
+
+              <!-- Tsuba (Ornate Dark & Gold Handguard) -->
+              <ellipse cx="907" cy="95" rx="7" ry="30" fill="#18191E" stroke="#E09F3E" stroke-width="2.5" />
+              <circle cx="907" cy="76" r="2.5" fill="#FF4D1C" />
+              <circle cx="907" cy="114" r="2.5" fill="#FF4D1C" />
+
+              <!-- Tsuka (Ivory/White Ray-skin & Diamond-Wrapped Hilt) -->
+              <path d="M914 81 Q1045 83 1175 88 L1175 111 Q1045 106 914 108 Z" fill="#1C1E24" stroke="#3D414D" stroke-width="1.5" />
+
+              <!-- White Ito Diamond Cord Wraps -->
+              <g fill="#F5F5F7">
+                <polygon points="924,95 937,83 950,95 937,106" />
+                <polygon points="954,95 967,83 980,95 967,106" />
+                <polygon points="984,96 997,84 1010,96 997,107" />
+                <polygon points="1014,96 1027,84 1040,96 1027,107" />
+                <polygon points="1044,97 1057,85 1070,97 1057,108" />
+                <polygon points="1074,98 1087,86 1100,98 1087,109" />
+                <polygon points="1104,98 1117,86 1130,98 1117,109" />
+                <polygon points="1134,99 1147,87 1160,99 1147,110" />
+              </g>
+
+              <!-- Kashira (Pommel Cap with Vermilion Accent) -->
+              <rect x="1172" y="87" width="14" height="25" rx="4" fill="#14161A" stroke="#FF4D1C" stroke-width="2" />
+            </g>
+
+            <!-- LACQUERED SCABBARD / SAYA (Drops Downward & Slides Left with Glowing Embers on Scroll) -->
+            <g id="katana-scabbard-group" transform="translate(0, 0)">
+              <!-- Main Curved Lacquered Scabbard Body -->
+              <path d="M88 82 L898 81 L898 110 Q490 120 88 108 C74 108 68 101 68 95 C68 88 74 82 88 82 Z" fill="url(#sayaLacquer)" stroke="#3B3E4A" stroke-width="1.8" />
+
+              <!-- Koiguchi (Scabbard Mouth Collar in Vermilion & Gold) -->
+              <rect x="880" y="80" width="18" height="31" rx="2" fill="#FF4D1C" />
+              <rect x="874" y="80" width="5" height="31" fill="#E09F3E" />
+
+              <!-- Kurikata Cord Knot & Sageo Cord -->
+              <rect x="650" y="77" width="24" height="7" rx="3" fill="#FF4D1C" />
+              <path d="M662 84 C650 118, 610 132, 575 120 C545 110, 520 124, 495 136" stroke="#FF4D1C" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9" />
+
+              <!-- Kojiri (Scabbard End Cap) -->
+              <path d="M88 82 L106 82 L106 108 L88 108 C74 108 68 101 68 95 C68 88 74 82 88 82 Z" fill="#FF4D1C" opacity="0.85" />
+
+              <!-- Technical Stencil on Scabbard -->
+              <text x="155" y="99" fill="#F5F5F7" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="3">
+                HV-132kV // SOLAR-PV // IIUC-2026
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Mentor / System Guide Dialogue Box (Matches Video Dialogue Progression) -->
+      <div class="relative z-30 max-w-7xl w-full mx-auto flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-4">
+        <!-- Quick Jump Pills -->
+        <div class="hidden sm:flex flex-wrap items-center gap-2">
+          <a href="#bamboo-bonsai-act" class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-vermilion border border-white/10 font-mono text-xs text-white transition-all interactive-target">
+            01 // Bamboo &amp; Bonsai Competencies
+          </a>
+          <a href="#experience-act" class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-vermilion border border-white/10 font-mono text-xs text-white transition-all interactive-target">
+            02 // Field &amp; Substation Track
+          </a>
+          <a href="#research-act" class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-vermilion border border-white/10 font-mono text-xs text-white transition-all interactive-target">
+            03 // THz Solar Research
+          </a>
+        </div>
+
+        <!-- Mentor Dialogue Box (Exact Video Style with Skip Button) -->
+        <div id="mentor-dialogue-box" class="bg-[#16181D]/95 border border-vermilion/45 rounded-2xl p-4 shadow-2xl shadow-black/80 backdrop-blur-lg max-w-lg w-full ml-auto">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-vermilion via-amber-600 to-stone-900 border border-white/15 flex items-center justify-center shrink-0 font-display font-bold text-white text-sm shadow-inner">
+              W//A
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span id="mentor-stage-tag" class="font-mono text-[10px] uppercase tracking-widest text-vermilion font-semibold">
+                  Master of the Grid // Stage 01
+                </span>
+                <a href="#light-transition-act" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 hover:bg-vermilion text-mist transition-colors interactive-target">
+                  Skip ↓
+                </a>
+              </div>
+              <p id="mentor-dialogue-text" class="text-xs sm:text-[13px] text-mist/90 mt-1.5 leading-relaxed">
+                "Scroll slowly to draw the blade. Precision turns complex electrical grids into clean, resilient solar power."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT 2: LIGHT MODE TRANSITION ("Take it... And listen...") +
+              FULL-WIDTH BAMBOO GROVE & CRIMSON BONSAI TREE SCENE
+  ====================================================================== -->
+  <div id="light-polarity-wrapper" class="bg-alabaster tech-grid-light text-ink transition-colors duration-700 relative">
+
+    <!-- Floating Vermilion Ember Squares in Light Mode -->
+    <canvas id="light-embers-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10 opacity-0 transition-opacity duration-500"></canvas>
+
+    <!-- KINETIC TRANSITION STATEMENTS: "Take it..." -> "And listen..." -->
+    <section id="light-transition-act" class="relative z-20 py-10 sm:py-14 px-4 sm:px-8 border-t border-black/10">
+      <div class="max-w-5xl mx-auto text-center space-y-6 sm:space-y-8">
+        <div class="reveal-statement">
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-vermilion font-semibold block mb-1.5">
+            POLARITY SHIFT // CLARITY
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-ink">
+            Take it<span class="text-vermilion">...</span>
+          </h2>
+        </div>
+
+        <div class="reveal-statement">
+          <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-ink">
+            And listen<span class="text-vermilion">...</span>
+          </h2>
+          <p class="mt-2 font-mono text-xs sm:text-sm text-ink/65 max-w-xl mx-auto">
+            "To master the grid is to master the flow." — Electrical &amp; Electronic Engineering Graduate (IIUC, 2026)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FULL-WIDTH ILLUSTRATED BAMBOO GROVE & CRIMSON-ORANGE BONSAI SCENE
+         + CORE COMPETENCIES & SOFTWARE TOOLBELT
+    ==================================================================== -->
+    <section id="bamboo-bonsai-act" class="relative z-20 pt-2 pb-16 sm:pb-20 overflow-hidden">
+
+      <!-- Panoramic Illustrated Japanese Bamboo Grove & Bonsai Tree Artwork -->
+      <div id="landscape-stage" class="relative w-full max-w-[1440px] mx-auto px-2 sm:px-6 mb-8">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#E5E4DF] via-[#ECECE8] to-[#E2E1DC] border border-black/10 shadow-sm">
+          <!-- Center Overlay Quote -->
+          <div class="relative z-20 pt-6 sm:pt-8 pb-2 px-4 text-center pointer-events-none">
+            <span class="inline-block px-3 py-1 rounded-full bg-ink/5 border border-black/10 font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold mb-2">
+              ENGINEERING PHILOSOPHY
+            </span>
+            <h3 class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-ink tracking-tight max-w-3xl mx-auto">
+              To master the grid is to master the flow<span class="text-vermilion">.</span>
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-ink/70 max-w-xl mx-auto">
+              Skilled in PVsyst, AutoCAD, DIALux evo, and MATLAB—delivering single-line diagrams, equipment layouts, grounding grids, and solar energy research.
+            </p>
+          </div>
+
+          <!-- Rich Multi-Layered SVG Landscape: Left Bamboo Grove + Right Gnarled Crimson Bonsai -->
+          <svg id="bamboo-bonsai-svg" viewBox="0 0 1440 520" class="w-full h-auto block select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Bamboo Stalk Gradients -->
+              <linearGradient id="bambooGreen1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2D5A27" />
+                <stop offset="45%" stop-color="#588B44" />
+                <stop offset="100%" stop-color="#1E3F1B" />
+              </linearGradient>
+              <linearGradient id="bambooGreen2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3B6E32" />
+                <stop offset="50%" stop-color="#6EA354" />
+                <stop offset="100%" stop-color="#244920" />
+              </linearGradient>
+
+              <!-- Bonsai Foliage Gradients -->
+              <radialGradient id="bonsaiLeafGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FF7A3D" />
+                <stop offset="55%" stop-color="#FF4D1C" />
+                <stop offset="100%" stop-color="#A8240A" />
+              </radialGradient>
+
+              <!-- Mossy Hillock Gradient -->
+              <linearGradient id="mossHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5B7842" />
+                <stop offset="100%" stop-color="#2F4022" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Distant Mist Hills -->
+            <path d="M0 440 Q360 360 720 430 T1440 400 L1440 520 L0 520 Z" fill="#DCDAD2" opacity="0.75" />
+
+            <!-- ===========================================================
+                 LEFT SIDE: THREE TOWERING SWAYING BAMBOO STALKS
+            ============================================================ -->
+            <!-- Bamboo Stalk 1 (Back Left) -->
+            <g class="sway-bamboo-1">
+              <rect x="115" y="10" width="22" height="510" fill="url(#bambooGreen2)" />
+              <!-- Segmented Bamboo Nodes -->
+              <rect x="112" y="95" width="28" height="5" rx="2" fill="#1E3F1B" />
+              <rect x="112" y="205" width="28" height="5" rx="2" fill="#1E3F1B" />
+              <rect x="112" y="315" width="28" height="5" rx="2" fill="#1E3F1B" />
+              <rect x="112" y="425" width="28" height="5" rx="2" fill="#1E3F1B" />
+              <!-- Bamboo Leaves -->
+              <path d="M137 95 Q185 70 225 88 Q180 102 137 98 Z" fill="#4B7F38" />
+              <path d="M137 98 Q175 112 210 132 Q165 124 137 102 Z" fill="#356127" />
+              <path d="M115 205 Q65 180 28 198 Q72 212 115 208 Z" fill="#4B7F38" />
+            </g>
+
+            <!-- Bamboo Stalk 2 (Foreground Tall Center-Left) -->
+            <g class="sway-bamboo-2">
+              <rect x="185" y="0" width="28" height="520" fill="url(#bambooGreen1)" />
+              <rect x="181" y="75" width="36" height="6" rx="2" fill="#173314" />
+              <rect x="181" y="185" width="36" height="6" rx="2" fill="#173314" />
+              <rect x="181" y="295" width="36" height="6" rx="2" fill="#173314" />
+              <rect x="181" y="405" width="36" height="6" rx="2" fill="#173314" />
+              <!-- Rich Bamboo Leaf Clusters -->
+              <path d="M213 75 Q275 42 325 65 Q270 84 213 79 Z" fill="#3C6E2E" />
+              <path d="M213 79 Q265 95 305 122 Q252 110 213 83 Z" fill="#588B44" />
+              <path d="M185 185 Q125 152 78 175 Q130 194 185 189 Z" fill="#3C6E2E" />
+              <path d="M213 295 Q270 268 318 288 Q265 305 213 299 Z" fill="#4B7F38" />
+            </g>
+
+            <!-- Bamboo Stalk 3 (Right-most of Grove) -->
+            <g class="sway-bamboo-3">
+              <rect x="255" y="25" width="20" height="495" fill="url(#bambooGreen2)" />
+              <rect x="252" y="130" width="26" height="5" rx="2" fill="#1E3F1B" />
+              <rect x="252" y="245" width="26" height="5" rx="2" fill="#1E3F1B" />
+              <rect x="252" y="360" width="26" height="5" rx="2" fill="#1E3F1B" />
+              <path d="M275 130 Q330 105 375 125 Q325 138 275 133 Z" fill="#588B44" />
+              <path d="M275 245 Q325 225 365 245 Q320 256 275 248 Z" fill="#3B6E32" />
+            </g>
+
+            <!-- ===========================================================
+                 RIGHT SIDE: GNARLED CRIMSON-ORANGE BONSAI / MAPLE TREE
+            ============================================================ -->
+            <g id="right-bonsai-group">
+              <!-- Mossy Hillock Base -->
+              <path d="M840 520 C910 445, 1180 435, 1380 520 Z" fill="url(#mossHill)" />
+              <path d="M895 520 C960 468, 1150 462, 1310 520 Z" fill="#425C2E" opacity="0.7" />
+
+              <!-- Gnarled Bonsai Trunk & Sweeping Branches -->
+              <path d="M1115 472 C1105 425, 1135 395, 1095 350 C1055 305, 995 295, 945 255 C905 222, 865 212, 815 198" stroke="#2B211D" stroke-width="26" stroke-linecap="round" />
+              <path d="M1095 350 C1145 310, 1195 280, 1265 255" stroke="#2B211D" stroke-width="18" stroke-linecap="round" />
+              <path d="M1025 302 C1030 250, 1055 215, 1105 182" stroke="#2B211D" stroke-width="14" stroke-linecap="round" />
+              <path d="M945 255 C925 215, 895 190, 860 165" stroke="#2B211D" stroke-width="10" stroke-linecap="round" />
+              <path d="M1175 295 C1215 265, 1260 262, 1315 245" stroke="#2B211D" stroke-width="11" stroke-linecap="round" />
+
+              <!-- Lush Crimson-Orange Bonsai Foliage Pads (Breathing Animation) -->
+              <g class="bonsai-canopy">
+                <!-- Left Lower Pad -->
+                <ellipse cx="815" cy="195" rx="95" ry="38" fill="#A8240A" />
+                <ellipse cx="810" cy="186" rx="82" ry="30" fill="url(#bonsaiLeafGrad)" />
+
+                <!-- Upper Left Crown Pad -->
+                <ellipse cx="885" cy="152" rx="85" ry="34" fill="#B83214" />
+                <ellipse cx="880" cy="144" rx="72" ry="26" fill="url(#bonsaiLeafGrad)" />
+
+                <!-- Apex Crown Pad -->
+                <ellipse cx="1105" cy="175" rx="125" ry="48" fill="#9E2209" />
+                <ellipse cx="1100" cy="164" rx="110" ry="38" fill="url(#bonsaiLeafGrad)" />
+
+                <!-- Right Sweeping Pad -->
+                <ellipse cx="1285" cy="242" rx="105" ry="40" fill="#A8240A" />
+                <ellipse cx="1280" cy="233" rx="90" ry="31" fill="url(#bonsaiLeafGrad)" />
+              </g>
+
+              <!-- Falling Autumn Ember Leaves -->
+              <g fill="#FF4D1C" opacity="0.85">
+                <rect x="860" y="265" width="7" height="7" rx="1.5" transform="rotate(22 860 265)" />
+                <rect x="945" y="335" width="6" height="6" rx="1.5" transform="rotate(-18 945 335)" />
+                <rect x="1195" y="320" width="8" height="8" rx="1.5" transform="rotate(35 1195 320)" />
+                <rect x="1245" y="390" width="6" height="6" rx="1.5" transform="rotate(14 1245 390)" />
+              </g>
+            </g>
+
+            <!-- Ground Horizon Line -->
+            <line x1="0" y1="519" x2="1440" y2="519" stroke="#121316" stroke-opacity="0.15" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           SECTION 01: CORE COMPETENCIES (4-Column Architectural Principles)
+      ==================================================================== -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-black/15">
+          <div>
+            <div class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-1.5">
+              <span class="w-2.5 h-2.5 bg-vermilion inline-block rounded-xs"></span>
+              <span>SECTION 01 // CORE COMPETENCIES</span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-none text-ink">
+              Engineering Principles<span class="text-vermilion">.</span>
+            </h2>
+          </div>
+          <p class="text-sm text-ink/70 max-w-md">
+            Comprehensive training across solar PV design, high-voltage substation schematics, lighting engineering, and industrial PLC automation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-black/15">
+          <!-- 01 Solar & Renewable -->
+          <div class="p-4 sm:p-5 border-b md:border-b-0 md:border-r border-black/10 hover:bg-white/70 transition-colors">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/45 mb-3">
+              <span>01</span>
+              <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mb-2">Solar &amp; Renewable</h3>
+            <ul class="space-y-1.5 font-mono text-xs text-ink/85">
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Solar PV System Design</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> PV Sizing &amp; Yield Analysis</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> String &amp; Inverter Layout</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Solar Potential Estimation</li>
+            </ul>
+          </div>
+
+          <!-- 02 Power Systems -->
+          <div class="p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-black/10 hover:bg-white/70 transition-colors">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/45 mb-3">
+              <span>02</span>
+              <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mb-2">Power Systems</h3>
+            <ul class="space-y-1.5 font-mono text-xs text-ink/85">
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Substation Design</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Load Flow Analysis</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Earthing &amp; Grounding Grids</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Equipment Sizing &amp; Distribution</li>
+            </ul>
+          </div>
+
+          <!-- 03 Design & Documentation -->
+          <div class="p-4 sm:p-5 border-b md:border-b-0 md:border-r border-black/10 hover:bg-white/70 transition-colors">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/45 mb-3">
+              <span>03</span>
+              <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mb-2">Design &amp; Docs</h3>
+            <ul class="space-y-1.5 font-mono text-xs text-ink/85">
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Single Line Diagrams (SLD)</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Equipment Layouts</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Lighting Design (DIALux)</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Technical Documentation</li>
+            </ul>
+          </div>
+
+          <!-- 04 Automation & Electronics -->
+          <div class="p-4 sm:p-5 hover:bg-white/70 transition-colors">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/45 mb-3">
+              <span>04</span>
+              <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink mb-2">Automation &amp; IoT</h3>
+            <ul class="space-y-1.5 font-mono text-xs text-ink/85">
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> PLC (Ladder Logic)</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Embedded Systems</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Microcontrollers &amp; IoT</li>
+              <li class="flex items-center gap-2"><span class="text-vermilion">▸</span> Circuit Analysis</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Engineering Software & Programming Toolbelt -->
+        <div class="mt-6 bg-white/80 border border-black/10 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold">
+                SOFTWARE &amp; PROGRAMMING MATRIX
+              </span>
+              <h3 class="font-display font-bold text-2xl text-ink mt-1">Technical Toolbelt</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="filterTools('all', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-mono text-xs bg-ink text-white transition-all interactive-target">All (9)</button>
+              <button onclick="filterTools('power', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-mono text-xs bg-black/5 text-ink hover:bg-black/10 transition-all interactive-target">Solar &amp; Power CAD</button>
+              <button onclick="filterTools('sim', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-mono text-xs bg-black/5 text-ink hover:bg-black/10 transition-all interactive-target">EM &amp; Circuit Sim</button>
+              <button onclick="filterTools('code', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-mono text-xs bg-black/5 text-ink hover:bg-black/10 transition-all interactive-target">Programming</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div data-category="power" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">PVsyst</div>
+                <p class="text-xs text-ink/65 mt-0.5">Solar PV Sizing, Shading &amp; Yield Estimation</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion font-mono text-[10px] font-semibold">SOLAR</span>
+            </div>
+            <div data-category="power" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">AutoCAD</div>
+                <p class="text-xs text-ink/65 mt-0.5">Substation SLDs, Equipment Layouts &amp; Grounding Grids</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion font-mono text-[10px] font-semibold">CAD</span>
+            </div>
+            <div data-category="power" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">DIALux evo</div>
+                <p class="text-xs text-ink/65 mt-0.5">Architectural &amp; Industrial Lighting Design</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion font-mono text-[10px] font-semibold">LIGHTING</span>
+            </div>
+            <div data-category="sim" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">MATLAB</div>
+                <p class="text-xs text-ink/65 mt-0.5">Load Flow Analysis &amp; Power System Simulation</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-black/10 text-ink font-mono text-[10px] font-semibold">SIM</span>
+            </div>
+            <div data-category="sim" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">CST Studio</div>
+                <p class="text-xs text-ink/65 mt-0.5">3D Electromagnetic &amp; THz Metamaterial Absorber Sim</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-black/10 text-ink font-mono text-[10px] font-semibold">EM / R&amp;D</span>
+            </div>
+            <div data-category="sim" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">Proteus &amp; Multisim</div>
+                <p class="text-xs text-ink/65 mt-0.5">Circuit Analysis, PCB Layout &amp; Fault Diagnostics</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-black/10 text-ink font-mono text-[10px] font-semibold">CIRCUIT</span>
+            </div>
+            <div data-category="code" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between">
+              <div>
+                <div class="font-display font-bold text-base text-ink">C Programming</div>
+                <p class="text-xs text-ink/65 mt-0.5">Microcontroller Firmware &amp; Low-Level Control</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 font-mono text-[10px] font-semibold">CODE</span>
+            </div>
+            <div data-category="code" class="tool-card p-4 rounded-2xl bg-alabaster border border-black/10 hover:border-vermilion transition-all flex items-start justify-between sm:col-span-2">
+              <div>
+                <div class="font-display font-bold text-base text-ink">C++ (Arduino)</div>
+                <p class="text-xs text-ink/65 mt-0.5">Embedded Systems, IoT Telemetry &amp; Automation Hardware</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 font-mono text-[10px] font-semibold">EMBEDDED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02: WORK EXPERIENCE WITH SCROLL-DYNAMIC DIAGONAL KATANA BLADE
+    ==================================================================== -->
+    <section id="experience-act" class="relative z-20 py-24 sm:py-32 px-4 sm:px-8 lg:px-12 border-t border-black/10 bg-[#E6E6E1] overflow-hidden">
+
+      <!-- Signature Diagonal Katana Blade Cutting Through the Section on Scroll -->
+      <div id="diagonal-katana-overlay" class="pointer-events-none fixed lg:absolute top-1/3 right-[-12%] w-[680px] sm:w-[920px] z-30 opacity-85 transition-transform duration-75 hidden md:block">
+        <svg viewBox="0 0 1100 180" class="w-full h-auto drop-shadow-[0_24px_30px_rgba(13,14,16,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Steel Blade -->
+          <path d="M40 92 Q75 78 120 78 L820 78 L820 102 Q430 112 40 92 Z" fill="#F8F9FA" stroke="#B0B5C0" stroke-width="1.5" />
+          <!-- Vermilion Hamon Line -->
+          <path d="M65 95 Q430 107 810 98" stroke="#FF4D1C" stroke-width="2.5" />
+          <!-- Gold Collar & Tsuba -->
+          <rect x="812" y="76" width="14" height="28" fill="#D98A2B" />
+          <ellipse cx="831" cy="90" rx="6" ry="28" fill="#18191E" stroke="#FF4D1C" stroke-width="2" />
+          <!-- Wrapped Hilt -->
+          <rect x="837" y="77" width="225" height="26" rx="5" fill="#18191E" />
+          <g fill="#F5F5F7">
+            <polygon points="848,90 860,79 872,90 860,101" />
+            <polygon points="878,90 890,79 902,90 890,101" />
+            <polygon points="908,90 920,79 932,90 920,101" />
+            <polygon points="938,90 950,79 962,90 950,101" />
+            <polygon points="968,90 980,79 992,90 980,101" />
+            <polygon points="998,90 1010,79 1022,90 1010,101" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-20">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-3">
+              <span class="w-2.5 h-2.5 bg-vermilion inline-block rounded-xs"></span>
+              <span>SECTION 02 // WORK EXPERIENCE</span>
+            </div>
+            <h2 class="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-none text-ink">
+              Field &amp; Design Track<span class="text-vermilion">.</span>
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-ink/60 uppercase tracking-wider">
+            Substation CAD · Hardware Diagnostics · HV Cable Plant
+          </span>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Experience 1: EDGE Project -->
+          <article class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-black/10 hover:border-vermilion transition-all shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-black/10">
+              <div>
+                <div class="font-mono text-xs text-vermilion font-semibold mb-1">EXP // 01 • AUG 2024 – DEC 2024</div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">
+                  Hardware Maintenance and Troubleshooting Trainee
+                </h3>
+                <p class="font-mono text-xs sm:text-sm text-ink/70 mt-1">
+                  EDGE Project (Enhancing Digital Government and Economy)
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-alabaster font-mono text-xs text-ink/80 border border-black/10">Power Delivery Circuits</span>
+                <span class="px-3 py-1 rounded-full bg-alabaster font-mono text-xs text-ink/80 border border-black/10">Fault Isolation</span>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-ink/80 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Completed practical training in computer hardware, motherboards, power delivery circuits and diagnostics under the Enhancing Digital Government and Economy (EDGE) project.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Performed component-level testing, fault isolation, modular replacement and preventive maintenance on desktop systems and peripherals.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Experience 2: School of Design Engineers -->
+          <article class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-black/10 hover:border-vermilion transition-all shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-black/10">
+              <div>
+                <div class="font-mono text-xs text-vermilion font-semibold mb-1">EXP // 02 • JUN 2024 – AUG 2024</div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">
+                  Electrical Substation Design Trainee
+                </h3>
+                <p class="font-mono text-xs sm:text-sm text-ink/70 mt-1">
+                  School of Design Engineers · Intensive 3-Month Practical Program
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-vermilion/10 font-mono text-xs text-vermilion font-semibold">AutoCAD SLD</span>
+                <span class="px-3 py-1 rounded-full bg-alabaster font-mono text-xs text-ink/80 border border-black/10">Grounding Grids</span>
+                <span class="px-3 py-1 rounded-full bg-alabaster font-mono text-xs text-ink/80 border border-black/10">Equipment Sizing</span>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-ink/80 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Drafted substation layouts and schematics in AutoCAD during an intensive 3-month practical program.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Prepared and audited single-line diagrams, equipment layout plans and grounding grids to engineering documentation standards.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Sized electrical equipment and applied power distribution principles to real-world substation drafting tasks.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Experience 3: Eastern Cable Limited -->
+          <article class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-black/10 hover:border-vermilion transition-all shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-black/10">
+              <div>
+                <div class="font-mono text-xs text-vermilion font-semibold mb-1">EXP // 03 • 21 DAYS INDUSTRIAL INTERNSHIP</div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">
+                  Industrial Intern
+                </h3>
+                <p class="font-mono text-xs sm:text-sm text-ink/70 mt-1">
+                  Eastern Cable Limited · High-Voltage Cable Manufacturing
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-alabaster font-mono text-xs text-ink/80 border border-black/10">HV Test Bays</span>
+                <span class="px-3 py-1 rounded-full bg-alabaster font-mono text-xs text-ink/80 border border-black/10">Insulation Extrusion</span>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-ink/80 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Trained across high-voltage cable manufacturing: conductor wire drawing, insulation extrusion and quality control testing.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vermilion font-bold mt-1">■</span>
+                <span>Studied plant power systems, high-voltage test bays, safety protocols and preventive maintenance routines.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03: PROJECTS & RESEARCH + INTERACTIVE THz SIMULATOR
+    ==================================================================== -->
+    <section id="research-act" class="relative z-20 py-20 sm:py-28 px-4 sm:px-8 lg:px-12 border-t border-black/10">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-3">
+              <span class="w-2.5 h-2.5 bg-vermilion inline-block rounded-xs"></span>
+              <span>SECTION 03 // PROJECTS &amp; RESEARCH</span>
+            </div>
+            <h2 class="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-none text-ink">
+              THz Solar &amp; Optical R&amp;D<span class="text-vermilion">.</span>
+            </h2>
+          </div>
+          <p class="text-sm text-ink/70 max-w-md">
+            Full-wave electromagnetic modeling in CST Studio for solar energy harvesting metamaterial absorbers and stray light suppression.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 flex-1 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full bg-vermilion text-white font-mono text-[11px] font-semibold">
+                    RESEARCH PAPER // ONGOING
+                  </span>
+                  <span class="font-mono text-xs text-ink/50">SOLAR ENERGY HARVESTING</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-snug mb-3">
+                  Symmetric Metamaterial-Inspired Perfect THz Absorber for Solar Energy Harvesting
+                </h3>
+                <p class="text-sm sm:text-base text-ink/75 leading-relaxed">
+                  Modeled and optimized a symmetric THz absorber to improve energy absorption for solar harvesting; analyzed resonance, electromagnetic wave interaction and broadband absorption through simulation.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-black/10 flex flex-wrap gap-2 font-mono text-xs text-ink/70">
+                <span class="px-2.5 py-1 rounded bg-alabaster">#THzMetamaterial</span>
+                <span class="px-2.5 py-1 rounded bg-alabaster">#BroadbandAbsorption</span>
+                <span class="px-2.5 py-1 rounded bg-alabaster">#CSTStudio</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 flex-1 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full bg-ink text-white font-mono text-[11px] font-semibold">
+                    UNDERGRADUATE THESIS // ONGOING
+                  </span>
+                  <span class="font-mono text-xs text-ink/50">IMAGING SYSTEMS</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-snug mb-3">
+                  Absorber for Stray Light Suppression in Imaging Systems
+                </h3>
+                <p class="text-sm sm:text-base text-ink/75 leading-relaxed">
+                  Designed and simulated optical absorber structures to remove stray light in precision imaging systems, optimizing material parameters and field distribution.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-black/10 flex flex-wrap gap-2 font-mono text-xs text-ink/70">
+                <span class="px-2.5 py-1 rounded bg-alabaster">#StrayLightSuppression</span>
+                <span class="px-2.5 py-1 rounded bg-alabaster">#FieldDistribution</span>
+                <span class="px-2.5 py-1 rounded bg-alabaster">#OpticalAbsorber</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive THz Absorber Resonance Simulator (0.5 - 3.0 THz) -->
+          <div class="lg:col-span-5 bg-obsidian text-mist rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl border border-black/20">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-vermilion uppercase tracking-wider mb-2">
+                <span>INTERACTIVE LAB // 0.5 – 3.0 THz</span>
+                <span id="peak-absorption-badge" class="px-2 py-0.5 rounded bg-vermilion/20 text-vermilion font-bold">
+                  A(ω) = 99.6%
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                THz Metamaterial Resonance Chart
+              </h3>
+              <p class="text-xs text-mist/65 mt-1">
+                Sweep target terahertz frequency (0.5–3.0 THz) and resonator coupling to inspect broadband solar absorption efficiency.
+              </p>
+
+              <div class="mt-5 bg-obsidianCard border border-white/10 rounded-2xl p-3">
+                <canvas id="thz-sim-canvas" class="w-full h-52 block"></canvas>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-4">
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-1.5">
+                  <span class="text-mist/75">Target Resonance Frequency (THz)</span>
+                  <span id="freq-val" class="text-vermilion font-semibold">1.85 THz</span>
+                </div>
+                <input id="freq-slider" type="range" min="50" max="300" value="185" class="w-full accent-[#FF4D1C] cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-1.5">
+                  <span class="text-mist/75">Symmetric Impedance Coupling (κ)</span>
+                  <span id="coupling-val" class="text-vermilion font-semibold">0.94</span>
+                </div>
+                <input id="coupling-slider" type="range" min="45" max="100" value="94" class="w-full accent-[#FF4D1C] cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04: EDUCATION, CERTIFICATIONS & LEADERSHIP
+    ==================================================================== -->
+    <section id="credentials-act" class="relative z-20 py-20 sm:py-28 px-4 sm:px-8 lg:px-12 border-t border-black/10 bg-[#E6E6E1]">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="mb-14">
+          <div class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-vermilion font-semibold mb-3">
+            <span class="w-2.5 h-2.5 bg-vermilion inline-block rounded-xs"></span>
+            <span>SECTION 04 // EDUCATION &amp; CERTIFICATIONS</span>
+          </div>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-none text-ink">
+            Academic &amp; Leadership<span class="text-vermilion">.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Education -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold">01 // EDUCATION</span>
+              <div class="mt-6 space-y-6">
+                <div class="pb-6 border-b border-black/10">
+                  <span class="font-mono text-xs text-ink/55">JUN 2021 – JUN 2026</span>
+                  <h3 class="font-display font-bold text-xl text-ink mt-1">
+                    B.Sc. in Electrical and Electronic Engineering
+                  </h3>
+                  <p class="text-sm text-ink/75 mt-1">International Islamic University Chittagong (IIUC)</p>
+                </div>
+                <div>
+                  <span class="font-mono text-xs text-ink/55">2018 – 2020</span>
+                  <h3 class="font-display font-bold text-lg text-ink mt-1">
+                    Higher Secondary Certificate (Science)
+                  </h3>
+                  <p class="text-sm text-ink/75 mt-1">South Asian College Chittagong</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-8 pt-4 border-t border-black/10 font-mono text-xs text-ink/75">
+              Languages: <strong class="text-ink">English (Professional) · Bengali (Native)</strong>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/10">
+            <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold">02 // CERTIFICATIONS &amp; TRAINING</span>
+            <ul class="mt-6 space-y-3.5">
+              <li class="p-3.5 rounded-2xl bg-alabaster border border-black/5">
+                <div class="flex justify-between font-mono text-[11px] text-vermilion font-semibold">
+                  <span>GOBESHONA LEARNING ACADEMY</span>
+                  <span>SEP 2026</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-ink mt-1">Solar PV System Design</h4>
+                <p class="text-xs text-ink/65 mt-0.5">PV sizing, string inverter layout, solar potential</p>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-alabaster border border-black/5">
+                <div class="flex justify-between font-mono text-[11px] text-vermilion font-semibold">
+                  <span>GOBESHONA LEARNING ACADEMY</span>
+                  <span>SEP 2026</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-ink mt-1">Lighting Design with DIALux evo</h4>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-alabaster border border-black/5">
+                <div class="flex justify-between font-mono text-[11px] text-vermilion font-semibold">
+                  <span>GOBESHONA LEARNING ACADEMY</span>
+                  <span>SEP 2026</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-ink mt-1">Data Analytics</h4>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-alabaster border border-black/5">
+                <div class="flex justify-between font-mono text-[11px] text-vermilion font-semibold">
+                  <span>GOBESHONA LEARNING ACADEMY</span>
+                  <span>DEC 2025</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-ink mt-1">Programmable Logic Controller (PLC)</h4>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Leadership & Memberships -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold">03 // LEADERSHIP &amp; MEMBERSHIPS</span>
+              <ul class="mt-6 space-y-5">
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-vermilion mt-2 shrink-0"></span>
+                  <div>
+                    <h4 class="font-display font-bold text-base text-ink">Vice President</h4>
+                    <p class="text-xs text-ink/70">Jugantor Foundation · <span class="font-mono">2024 – Present</span></p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-vermilion mt-2 shrink-0"></span>
+                  <div>
+                    <h4 class="font-display font-bold text-base text-ink">Member</h4>
+                    <p class="text-xs text-ink/70">IEEE · <span class="font-mono">2023 – Present</span></p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-vermilion mt-2 shrink-0"></span>
+                  <div>
+                    <h4 class="font-display font-bold text-base text-ink">Member</h4>
+                    <p class="text-xs text-ink/70">Leo Club Chittagong Sitakundu · <span class="font-mono">2026 – Present</span></p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-vermilion mt-2 shrink-0"></span>
+                  <div>
+                    <h4 class="font-display font-bold text-base text-ink">Executive Member, Sports Committee</h4>
+                    <p class="text-xs text-ink/70">EEE Club, IIUC · <span class="font-mono">2024</span></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 p-4 rounded-2xl bg-ink text-mist">
+              <p class="font-mono text-[11px] text-vermilion uppercase">REFERENCES</p>
+              <p class="text-xs text-mist/80 mt-1">References available upon request.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       ACT 3: DARK CURTAIN WIPE & OCTAGONAL CRIMSON BONSAI + KATANA FINALE
+       Matches the Final Frame of the StringTune Reel Video
+  ====================================================================== -->
+  <footer id="contact-act" class="relative bg-[#0D0D0D] tech-grid-dark text-mist py-24 sm:py-32 px-4 sm:px-8 lg:px-12 overflow-hidden border-t border-white/10">
+
+    <!-- Massive Ghosted Background Typography -->
+    <div class="pointer-events-none select-none text-center mb-4">
+      <span class="font-display font-bold text-[12vw] lg:text-[9rem] tracking-tighter leading-none text-white/[0.06] uppercase">
+        WALID AMANAT
+      </span>
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+
+      <!-- OCTAGONAL PORTAL FRAME WITH CRIMSON BONSAI TREE & SUSPENDED KATANA + SCABBARD -->
+      <div class="flex flex-col items-center justify-center mb-16">
+        <div id="octagon-showcase" class="relative w-72 h-72 sm:w-[400px] sm:h-[400px] flex items-center justify-center transition-transform duration-300 ease-out">
+          <!-- Outer Golden-White & Vermilion Octagonal Portal -->
+          <div class="absolute inset-0 octagon-frame bg-gradient-to-br from-[#F5E6C8] via-vermilion to-white/30 p-[3px] shadow-[0_0_60px_rgba(255,77,28,0.28)]">
+            <div class="w-full h-full octagon-frame bg-[#181615] relative overflow-hidden flex items-center justify-center">
+              <!-- Crimson-Orange Bonsai Tree Inside the Octagonal Portal -->
+              <svg viewBox="0 0 420 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="octagonSky" cx="50%" cy="42%" r="58%">
+                    <stop offset="0%" stop-color="#FFE4C4" stop-opacity="0.92" />
+                    <stop offset="48%" stop-color="#D97236" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#161413" stop-opacity="0.98" />
+                  </radialGradient>
+                </defs>
+                <rect width="420" height="420" fill="url(#octagonSky)" />
+
+                <!-- Mossy Ground Mound -->
+                <path d="M50 420 C110 345, 310 345, 370 420 Z" fill="#2E3B23" />
+
+                <!-- Gnarled Bonsai Trunk Inside Octagon -->
+                <path d="M225 365 C220 315, 240 285, 205 245 C170 205, 130 195, 95 168" stroke="#241B17" stroke-width="18" stroke-linecap="round" fill="none" />
+                <path d="M205 245 C245 212, 285 195, 330 175" stroke="#241B17" stroke-width="13" stroke-linecap="round" fill="none" />
+                <path d="M165 208 C170 165, 190 140, 225 118" stroke="#241B17" stroke-width="10" stroke-linecap="round" fill="none" />
+
+                <!-- Lush Crimson-Orange Bonsai Foliage Clusters -->
+                <g class="bonsai-canopy">
+                  <ellipse cx="95" cy="165" rx="64" ry="26" fill="#9E2209" />
+                  <ellipse cx="92" cy="158" rx="54" ry="20" fill="#FF4D1C" />
+
+                  <ellipse cx="225" cy="115" rx="78" ry="30" fill="#A8240A" />
+                  <ellipse cx="222" cy="108" rx="66" ry="23" fill="#FF6B3D" />
+
+                  <ellipse cx="330" cy="172" rx="66" ry="26" fill="#9E2209" />
+                  <ellipse cx="326" cy="165" rx="56" ry="20" fill="#FF4D1C" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Suspended Katana & Scabbard Crossing in Front of the Octagon -->
+          <div class="relative z-20 w-[132%] max-w-[540px] animate-float pointer-events-none">
+            <svg viewBox="0 0 640 110" class="w-full h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.9)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Upper Unsheathed Katana -->
+              <g transform="translate(18, -8)">
+                <path d="M35 38 Q55 30 80 30 L435 30 L435 44 Q235 50 35 38 Z" fill="#F8F9FA" />
+                <path d="M55 41 Q235 47 428 41" stroke="#FF4D1C" stroke-width="2" />
+                <rect x="430" y="28" width="9" height="18" fill="#D98A2B" />
+                <ellipse cx="442" cy="37" rx="4" ry="18" fill="#18191E" stroke="#E09F3E" stroke-width="1.8" />
+                <rect x="446" y="29" width="135" height="16" rx="4" fill="#18191E" stroke="#F5F5F7" stroke-width="1" />
+                <g fill="#F5F5F7">
+                  <polygon points="454,37 462,30 470,37 462,44" />
+                  <polygon points="476,37 484,30 492,37 484,44" />
+                  <polygon points="498,37 506,30 514,37 506,44" />
+                  <polygon points="520,37 528,30 536,37 528,44" />
+                  <polygon points="542,37 550,30 558,37 550,44" />
+                </g>
+              </g>
+              <!-- Lower Lacquered Scabbard -->
+              <g transform="translate(-14, 24) rotate(2 320 55)">
+                <rect x="45" y="45" width="415" height="16" rx="6" fill="#14161A" stroke="#FF4D1C" stroke-width="1.5" />
+                <rect x="442" y="44" width="14" height="18" fill="#FF4D1C" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <span class="mt-8 font-mono text-xs tracking-[0.25em] text-vermilion uppercase">
+          ENGINEER // 2026
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-center text-white mt-2 max-w-2xl">
+          Ready to Design Your Next Solar PV or Power System.
+        </h2>
+      </div>
+
+      <!-- Direct Contact Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-obsidianCard border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-vermilion/60 transition-colors">
+          <div>
+            <span class="font-mono text-[10px] text-vermilion uppercase tracking-widest">DIRECT EMAIL</span>
+            <p class="font-mono text-xs sm:text-sm text-white mt-2 break-all">walidamanat07@gmail.com</p>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <button onclick="copyEmailAddress()" class="px-3 py-1.5 rounded-lg bg-vermilion text-white font-mono text-xs font-semibold hover:bg-vermilionGlow transition-colors interactive-target">
+              Copy Email
+            </button>
+            <a href="mailto:walidamanat07@gmail.com" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-mono text-xs hover:bg-white/20 transition-colors interactive-target">
+              Send Mail
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-obsidianCard border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-vermilion/60 transition-colors">
+          <div>
+            <span class="font-mono text-[10px] text-vermilion uppercase tracking-widest">PHONE / WHATSAPP</span>
+            <p class="font-mono text-sm text-white mt-2">+880 1889-188000</p>
+          </div>
+          <a href="tel:+8801889188000" class="mt-4 inline-block w-fit px-3 py-1.5 rounded-lg bg-white/10 text-white font-mono text-xs hover:bg-vermilion transition-colors interactive-target">
+            Call Directly ↗
+          </a>
+        </div>
+
+        <div class="bg-obsidianCard border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-vermilion/60 transition-colors">
+          <div>
+            <span class="font-mono text-[10px] text-vermilion uppercase tracking-widest">LINKEDIN</span>
+            <p class="font-mono text-xs text-mist/80 mt-2 truncate">linkedin.com/in/walid-amanat-532550331</p>
+          </div>
+          <a href="https://linkedin.com/in/walid-amanat-532550331" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block w-fit px-3 py-1.5 rounded-lg bg-white/10 text-white font-mono text-xs hover:bg-vermilion transition-colors interactive-target">
+            Open Profile ↗
+          </a>
+        </div>
+
+        <div class="bg-obsidianCard border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-vermilion/60 transition-colors">
+          <div>
+            <span class="font-mono text-[10px] text-vermilion uppercase tracking-widest">LOCATION &amp; FULL CV</span>
+            <p class="text-sm text-white mt-2">Chittagong, Bangladesh</p>
+            <p class="font-mono text-[11px] text-mist/60 mt-0.5">Remote · On-site · Hybrid</p>
+          </div>
+          <button onclick="openCvModal()" class="mt-4 inline-block w-fit px-3 py-1.5 rounded-lg bg-white text-obsidian font-mono text-xs font-semibold hover:bg-vermilion hover:text-white transition-colors interactive-target">
+            Print / Save CV
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mist/45">
+        <span>© 2026 SYED WALID ALI AMANAT. ALL RIGHTS RESERVED.</span>
+        <span>SOLAR PV · SUBSTATION DESIGN · POWER SYSTEMS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-[90] translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-obsidianCard border border-vermilion text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs">
+      <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PRINTABLE / DOWNLOADABLE FULL CV SUMMARY MODAL
+  ====================================================================== -->
+  <div id="cv-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white text-ink rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-black/15">
+      <div class="sticky top-0 z-10 bg-alabaster px-6 py-4 border-b border-black/10 flex items-center justify-between no-print">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-ink">
+          CURRICULUM VITAE // PRINT &amp; PDF EXPORT
+        </span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-full bg-vermilion text-white font-mono text-xs font-semibold hover:bg-vermilionGlow transition-colors">
+            Print / Save PDF
+          </button>
+          <button onclick="closeCvModal()" class="px-3 py-1.5 rounded-full bg-black/10 text-ink font-mono text-xs hover:bg-black/20 transition-colors">
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="cv-print-area" class="p-6 sm:p-10 space-y-5 text-sm">
+        <div class="border-b-2 border-ink pb-4">
+          <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">SYED WALID ALI AMANAT</h1>
+          <p class="font-mono text-xs text-vermilion font-semibold mt-1">
+            Target Roles: Solar PV Design Engineer | Electrical Design Engineer | Power Systems Engineer (Internship / Graduate)
+          </p>
+          <p class="font-mono text-xs text-ink/75 mt-2">
+            Location: Chittagong, Bangladesh | Phone: +880 1889-188000 | Email: walidamanat07@gmail.com | LinkedIn: linkedin.com/in/walid-amanat-532550331 | Availability: Remote, on-site or hybrid
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink border-b border-black/15 pb-1 mb-2">Summary</h2>
+          <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+            Electrical and Electronic Engineering graduate (IIUC, 2026) trained in solar PV system design, electrical substation design and power distribution. Skilled in PVsyst, AutoCAD, DIALux evo and MATLAB, with hands-on experience preparing single-line diagrams, equipment layouts and grounding grids. Research background in metamaterial absorbers for solar energy harvesting. Seeking a remote or on-site solar or electrical design internship or graduate role, with the goal of growing into a full-time engineering position.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink border-b border-black/15 pb-1 mb-2">Core Competencies</h2>
+          <ul class="text-xs space-y-1 text-ink/85">
+            <li><strong>Solar &amp; Renewable:</strong> Solar PV System Design | PV Sizing | String &amp; Inverter Layout | Solar Potential Estimation</li>
+            <li><strong>Power Systems:</strong> Substation Design | Load Flow Analysis | Earthing &amp; Grounding Grids | Equipment Sizing | Power Distribution</li>
+            <li><strong>Design &amp; Documentation:</strong> Single Line Diagrams | Equipment Layouts | Lighting Design | Technical Documentation</li>
+            <li><strong>Automation &amp; Electronics:</strong> PLC (Ladder Logic) | Embedded Systems | Microcontrollers | Circuit Analysis | IoT</li>
+            <li><strong>Software &amp; Programming:</strong> PVsyst | AutoCAD | DIALux evo | MATLAB | CST Studio | Proteus | Multisim | C | C++ (Arduino)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink border-b border-black/15 pb-1 mb-2">Work Experience</h2>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between font-bold">
+                <span>Hardware Maintenance and Troubleshooting Trainee | EDGE Project</span>
+                <span>Aug 2024 – Dec 2024</span>
+              </div>
+              <p class="text-ink/80 mt-0.5">Completed practical training in computer hardware, motherboards, power delivery circuits and diagnostics under the Enhancing Digital Government and Economy (EDGE) project; performed component-level testing, fault isolation, modular replacement and preventive maintenance.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold">
+                <span>Electrical Substation Design Trainee | School of Design Engineers</span>
+                <span>Jun 2024 – Aug 2024</span>
+              </div>
+              <p class="text-ink/80 mt-0.5">Drafted substation layouts and schematics in AutoCAD; prepared and audited single-line diagrams, equipment layout plans and grounding grids; sized electrical equipment and applied power distribution principles.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold">
+                <span>Industrial Intern | Eastern Cable Limited</span>
+                <span>21 Days</span>
+              </div>
+              <p class="text-ink/80 mt-0.5">Trained across high-voltage cable manufacturing (conductor wire drawing, insulation extrusion, QC testing); studied plant power systems, high-voltage test bays, safety protocols and preventive maintenance routines.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink border-b border-black/15 pb-1 mb-2">Projects &amp; Research</h2>
+          <ul class="text-xs space-y-1.5 text-ink/85">
+            <li><strong>Symmetric Metamaterial-Inspired Perfect THz Absorber for Solar Energy Harvesting (Research paper, ongoing):</strong> Modeled and optimized a symmetric THz absorber to improve energy absorption for solar harvesting; analyzed resonance, electromagnetic wave interaction and broadband absorption through simulation.</li>
+            <li><strong>Absorber for Stray Light Suppression in Imaging Systems (Undergraduate thesis, ongoing):</strong> Designed and simulated optical absorber structures to remove stray light in precision imaging systems, optimizing material parameters and field distribution.</li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink border-b border-black/15 pb-1 mb-2">Education</h2>
+            <p class="font-bold">B.Sc. in Electrical and Electronic Engineering</p>
+            <p class="text-ink/75">International Islamic University Chittagong (IIUC) · Jun 2021 – Jun 2026</p>
+            <p class="font-bold mt-2">Higher Secondary Certificate (Science)</p>
+            <p class="text-ink/75">South Asian College Chittagong · 2018 – 2020</p>
+          </div>
+          <div>
+            <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink border-b border-black/15 pb-1 mb-2">Certifications &amp; Leadership</h2>
+            <p class="text-ink/85">• Solar PV System Design, Lighting Design with DIALux evo, Data Analytics — Gobeshona Learning Academy (Sep 2026)</p>
+            <p class="text-ink/85">• Programmable Logic Controller (PLC) — Gobeshona Learning Academy (Dec 2025)</p>
+            <p class="text-ink/85 mt-1">• VP, Jugantor Foundation (2024–Present) | Member, IEEE (2023–Present) | Member, Leo Club Chittagong Sitakundu (2026–Present) | Exec Member, Sports Committee, EEE Club, IIUC (2024)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: 60FPS LERP SCROLLYTELLING ENGINE, KATANA UNSHEATHING,
+                   BAMBOO/BONSAI PARALLAX, THz SIMULATOR & WEB AUDIO
+  ====================================================================== -->
+  <script>
+    // 1. PRELOADER SEQUENCE
+    window.addEventListener('DOMContentLoaded', () => {
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderPercent = document.getElementById('loader-percent');
+      const preloader = document.getElementById('preloader');
+      let progress = 0;
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 20) + 14;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          loaderBar.style.width = '100%';
+          loaderPercent.textContent = '100%';
+          setTimeout(() => preloader.classList.add('hidden-loader'), 240);
+        } else {
+          loaderBar.style.width = progress + '%';
+          loaderPercent.textContent = progress + '%';
+        }
+      }, 60);
+    });
+
+    // 2. SYNTHESIZED WEB AUDIO ENGINE (Katana Metallic Draw & Zen Chime)
+    let audioCtx = null;
+    let soundEnabled = false;
+    let lastSoundStage = 0;
+
+    function toggleAudioEngine() {
+      soundEnabled = !soundEnabled;
+      const indicator = document.getElementById('sound-indicator');
+      const label = document.getElementById('sound-label');
+
+      if (soundEnabled) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        indicator.classList.remove('bg-mist/40');
+        indicator.classList.add('bg-vermilion', 'animate-ping');
+        label.textContent = 'Sound On';
+        playKatanaChime(528, 0.35);
+        showToast('Synthesized katana & chime audio active');
+      } else {
+        indicator.classList.add('bg-mist/40');
+        indicator.classList.remove('bg-vermilion', 'animate-ping');
+        label.textContent = 'Sound Off';
+      }
+    }
+
+    function playKatanaChime(freq = 660, duration = 0.4) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.48, audioCtx.currentTime + duration);
+
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // 3. CUSTOM CURSOR RETICLE & OCTAGON 3D HOVER TILT
+    const reticle = document.getElementById('cursor-reticle');
+    const octagonShowcase = document.getElementById('octagon-showcase');
+    const bambooBonsaiSvg = document.getElementById('bamboo-bonsai-svg');
+
+    window.addEventListener('mousemove', (e) => {
+      if (reticle) {
+        reticle.style.left = e.clientX + 'px';
+        reticle.style.top = e.clientY + 'px';
+      }
+
+      // Subtle Mouse Parallax on Bamboo & Bonsai Landscape
+      if (bambooBonsaiSvg) {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 14;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 8;
+        bambooBonsaiSvg.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+      }
+
+      // Subtle Hover Tilt on Octagonal Portal
+      if (octagonShowcase) {
+        const rect = octagonShowcase.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const rx = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * -10;
+          const ry = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 10;
+          octagonShowcase.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+      }
+    });
+
+    document.querySelectorAll('.interactive-target, a, button, input').forEach((el) => {
+      el.addEventListener('mouseenter', () => reticle && reticle.classList.add('active'));
+      el.addEventListener('mouseleave', () => reticle && reticle.classList.remove('active'));
+    });
+
+    // 4. EMBER & AUTUMN PETAL PARTICLE CANVASES (Dark Mode & Light Mode)
+    const emberCanvas = document.getElementById('ember-canvas');
+    const emberCtx = emberCanvas.getContext('2d');
+    const lightEmbersCanvas = document.getElementById('light-embers-canvas');
+    const lightEmbersCtx = lightEmbersCanvas.getContext('2d');
+
+    function resizeParticleCanvases() {
+      emberCanvas.width = emberCanvas.offsetWidth;
+      emberCanvas.height = emberCanvas.offsetHeight;
+      lightEmbersCanvas.width = window.innerWidth;
+      lightEmbersCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeParticleCanvases);
+    resizeParticleCanvases();
+
+    const particles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: Math.random() * 5 + 2.5,
+      vx: (Math.random() - 0.4) * 1.1,
+      vy: -(Math.random() * 1.0 + 0.35),
+      rot: Math.random() * Math.PI,
+      vRot: (Math.random() - 0.5) * 0.04,
+      alpha: Math.random() * 0.7 + 0.25
+    }));
+
+    function renderParticles() {
+      emberCtx.clearRect(0, 0, emberCanvas.width, emberCanvas.height);
+      lightEmbersCtx.clearRect(0, 0, lightEmbersCanvas.width, lightEmbersCanvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        if (p.y < -10) {
+          p.y = window.innerHeight + 10;
+          p.x = Math.random() * window.innerWidth;
+        }
+        if (p.x > window.innerWidth + 10) p.x = -10;
+        if (p.x < -10) p.x = window.innerWidth + 10;
+
+        // Draw Square Ember / Petal on Dark Hero Canvas
+        emberCtx.save();
+        emberCtx.translate(p.x, p.y);
+        emberCtx.rotate(p.rot);
+        emberCtx.fillStyle = `rgba(255, 77, 28, ${p.alpha})`;
+        emberCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        emberCtx.restore();
+
+        // Draw Floating Square Ember / Petal on Light Mode Canvas
+        lightEmbersCtx.save();
+        lightEmbersCtx.translate(p.x, p.y);
+        lightEmbersCtx.rotate(p.rot);
+        lightEmbersCtx.fillStyle = `rgba(255, 77, 28, ${p.alpha * 0.75})`;
+        lightEmbersCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        lightEmbersCtx.restore();
+      });
+
+      requestAnimationFrame(renderParticles);
+    }
+    renderParticles();
+
+    // 5. 60FPS LERP SCROLLYTELLING LOOP (Exact 3-Phase Katana Unsheathing + Diagonal Blade)
+    const heroAct = document.getElementById('hero-act');
+    const katanaBladeGroup = document.getElementById('katana-blade-group');
+    const katanaScabbardGroup = document.getElementById('katana-scabbard-group');
+    const heroBonsaiBg = document.getElementById('hero-bonsai-bg');
+    const panoramicSkyBanner = document.getElementById('panoramic-sky-banner');
+    const heroKineticWord = document.getElementById('hero-kinetic-word').querySelector('span');
+    const unsheathStateLabel = document.getElementById('unsheath-state-label');
+    const mentorStageTag = document.getElementById('mentor-stage-tag');
+    const mentorDialogueText = document.getElementById('mentor-dialogue-text');
+    const globalScrollBar = document.getElementById('global-scroll-bar');
+    const mainNavbar = document.getElementById('main-navbar');
+    const lightWrapper = document.getElementById('light-polarity-wrapper');
+    const experienceAct = document.getElementById('experience-act');
+    const diagonalKatanaOverlay = document.getElementById('diagonal-katana-overlay');
+
+    let targetHeroProgress = 0;
+    let smoothHeroProgress = 0;
+
+    function computeScrollTargets() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const globalPct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      globalScrollBar.style.width = `${Math.min(100, Math.max(0, globalPct))}%`;
+
+      // Hero Sticky Scroll Progress (0.0 to 1.0)
+      const heroRect = heroAct.getBoundingClientRect();
+      const scrollableHero = heroAct.offsetHeight - window.innerHeight;
+      const raw = scrollableHero > 0 ? -heroRect.top / scrollableHero : 0;
+      targetHeroProgress = Math.min(1, Math.max(0, raw));
+
+      // Light Mode Polarity Detection
+      const lightRect = lightWrapper.getBoundingClientRect();
+      const inLightZone = lightRect.top <= 85 && lightRect.bottom >= 85;
+
+      if (inLightZone) {
+        mainNavbar.classList.remove('bg-obsidian/80', 'border-white/10', 'text-mist');
+        mainNavbar.classList.add('bg-alabaster/85', 'border-black/10', 'text-ink');
+        lightEmbersCanvas.style.opacity = '1';
+      } else {
+        mainNavbar.classList.add('bg-obsidian/80', 'border-white/10', 'text-mist');
+        mainNavbar.classList.remove('bg-alabaster/85', 'border-black/10', 'text-ink');
+        lightEmbersCanvas.style.opacity = '0';
+      }
+
+      // Diagonal Katana Cutting Through Experience Section
+      if (diagonalKatanaOverlay && experienceAct) {
+        const expRect = experienceAct.getBoundingClientRect();
+        const expProgress = Math.min(1, Math.max(0, (window.innerHeight - expRect.top) / (expRect.height + window.innerHeight)));
+        const diagAngle = -24 + expProgress * 14;
+        const diagX = 80 - expProgress * 180;
+        const diagY = -40 + expProgress * 160;
+        diagonalKatanaOverlay.style.transform = `translate3d(${diagX}px, ${diagY}px, 0) rotate(${diagAngle}deg)`;
+      }
+    }
+
+    function animateScrollytelling() {
+      // Smooth 60fps LERP interpolation
+      smoothHeroProgress += (targetHeroProgress - smoothHeroProgress) * 0.12;
+      const p = smoothHeroProgress;
+      const pct = Math.round(p * 100);
+
+      if (p <= 0.2) {
+        // PHASE 1 (0-20%): Sheathed Horizontal Katana + Crimson Bonsai Silhouette
+        const sub = p / 0.2;
+        katanaBladeGroup.setAttribute('transform', `translate(${sub * 18}, ${-sub * 8})`);
+        katanaScabbardGroup.setAttribute('transform', `translate(${-sub * 14}, ${sub * 6})`);
+        heroBonsaiBg.style.opacity = `${0.8 - sub * 0.4}`;
+        panoramicSkyBanner.style.height = '0px';
+        panoramicSkyBanner.style.opacity = '0';
+
+        heroKineticWord.textContent = 'Electrical and Electronic Engineer';
+        heroKineticWord.style.filter = 'blur(0px)';
+        heroKineticWord.style.letterSpacing = '-0.02em';
+        unsheathStateLabel.textContent = `SHEATHED // ${pct}%`;
+        mentorStageTag.textContent = 'Electrical & Electronic Engineer // Stage 01';
+        mentorDialogueText.textContent = '"Scroll slowly to draw the blade. Precision turns complex electrical grids into clean, resilient solar power."';
+        lastSoundStage = 1;
+      } else if (p <= 0.55) {
+        // PHASE 2 (20-55%): Blade Glides Upward & Unsheathes; Scabbard Drops/Tilts Downward
+        const sub = (p - 0.2) / 0.35;
+        const bladeX = 18 + sub * 115;
+        const bladeY = -8 - sub * 52;
+        const bladeRot = -sub * 2.2;
+
+        const scabbardX = -14 - sub * 130;
+        const scabbardY = 6 + sub * 85;
+        const scabbardRot = sub * 11;
+
+        katanaBladeGroup.setAttribute('transform', `translate(${bladeX}, ${bladeY}) rotate(${bladeRot} 640 95)`);
+        katanaScabbardGroup.setAttribute('transform', `translate(${scabbardX}, ${scabbardY}) rotate(${scabbardRot} 480 95)`);
+        heroBonsaiBg.style.opacity = `${Math.max(0, 0.4 - sub * 0.4)}`;
+        panoramicSkyBanner.style.height = '0px';
+        panoramicSkyBanner.style.opacity = '0';
+
+        if (sub < 0.48) {
+          heroKineticWord.textContent = 'Electrical and Electronic Engineer';
+          heroKineticWord.style.filter = `blur(${(1 - sub * 2) * 2.5}px)`;
+          heroKineticWord.style.letterSpacing = `${-0.01 + sub * 0.03}em`;
+        } else {
+          heroKineticWord.textContent = 'Electrical and Electronic Engineer';
+          heroKineticWord.style.filter = 'blur(0px)';
+          heroKineticWord.style.letterSpacing = `${0.01 + (sub - 0.48) * 0.04}em`;
+        }
+
+        unsheathStateLabel.textContent = `UNSHEATHING // ${pct}%`;
+        mentorStageTag.textContent = 'Blade Drawn // Stage 02';
+        mentorDialogueText.textContent = '"Feel the tension—every single-line diagram, grounding grid, and PV string layout must be razor-sharp."';
+
+        if (lastSoundStage !== 2) {
+          playKatanaChime(587.33, 0.45);
+          lastSoundStage = 2;
+        }
+      } else {
+        // PHASE 3 (55-100%): Ukiyo-e Storm-Cloud & Vermilion Sky Panoramic Banner Opens Behind Parted Katana
+        const sub = (p - 0.55) / 0.45;
+        const bannerHeight = Math.min(270, sub * 320);
+        panoramicSkyBanner.style.height = `${bannerHeight}px`;
+        panoramicSkyBanner.style.opacity = `${Math.min(1, sub * 1.4)}`;
+
+        // Blade & Scabbard Part Cleanly to Left & Right Edges
+        const bladeX = 133 + sub * 175;
+        const bladeY = -60 + sub * 45;
+        const scabbardX = -144 - sub * 185;
+        const scabbardY = 91 - sub * 95;
+        const scabbardRot = 11 - sub * 11;
+
+        katanaBladeGroup.setAttribute('transform', `translate(${bladeX}, ${bladeY})`);
+        katanaScabbardGroup.setAttribute('transform', `translate(${scabbardX}, ${scabbardY}) rotate(${scabbardRot} 480 95)`);
+
+        heroKineticWord.textContent = 'Electrical and Electronic Engineer';
+        heroKineticWord.style.filter = 'blur(0px)';
+        heroKineticWord.style.letterSpacing = '0.03em';
+        unsheathStateLabel.textContent = `AWAKENED // 100%`;
+        mentorStageTag.textContent = 'Awakened // Stage 03';
+        mentorDialogueText.textContent = '"Ah, you’ve finally awoken... Freshly forged, this engineering portfolio is built to cut chaos into clarity. Every great system starts with one true blade—and this is yours."';
+
+        if (lastSoundStage !== 3) {
+          playKatanaChime(880, 0.6);
+          lastSoundStage = 3;
+        }
+      }
+
+      requestAnimationFrame(animateScrollytelling);
+    }
+
+    window.addEventListener('scroll', computeScrollTargets, { passive: true });
+    computeScrollTargets();
+    animateScrollytelling();
+
+    // 6. SOFTWARE TOOLBELT FILTER
+    function filterTools(category, clickedBtn) {
+      const cards = document.querySelectorAll('.tool-card');
+      const buttons = document.querySelectorAll('.tool-filter-btn');
+
+      buttons.forEach((btn) => {
+        btn.classList.remove('bg-ink', 'text-white');
+        btn.classList.add('bg-black/5', 'text-ink');
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-black/5', 'text-ink');
+        clickedBtn.classList.add('bg-ink', 'text-white');
+      }
+
+      cards.forEach((card) => {
+        card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+      });
+    }
+
+    // 7. INTERACTIVE THz METAMATERIAL ABSORPTION SIMULATOR (0.5 - 3.0 THz)
+    const simCanvas = document.getElementById('thz-sim-canvas');
+    const simCtx = simCanvas.getContext('2d');
+    const freqSlider = document.getElementById('freq-slider');
+    const couplingSlider = document.getElementById('coupling-slider');
+    const freqVal = document.getElementById('freq-val');
+    const couplingVal = document.getElementById('coupling-val');
+    const peakBadge = document.getElementById('peak-absorption-badge');
+
+    function drawThzSpectrum() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = simCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+      simCanvas.width = rect.width * dpr;
+      simCanvas.height = rect.height * dpr;
+      simCtx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const targetFreq = parseFloat(freqSlider.value) / 100; // 0.50 to 3.00 THz
+      const coupling = parseFloat(couplingSlider.value) / 100; // 0.45 to 1.00
+
+      freqVal.textContent = targetFreq.toFixed(2) + ' THz';
+      couplingVal.textContent = coupling.toFixed(2);
+
+      simCtx.clearRect(0, 0, w, h);
+
+      // Horizontal Grid Lines
+      simCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+      simCtx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const y = (h / 5) * i;
+        simCtx.beginPath();
+        simCtx.moveTo(0, y);
+        simCtx.lineTo(w, y);
+        simCtx.stroke();
+      }
+
+      let maxAbs = 0;
+      simCtx.beginPath();
+      for (let px = 0; px <= w; px += 2) {
+        const f = 0.5 + (px / w) * 2.5; // 0.5 to 3.0 THz
+        const mainPeak = Math.exp(-Math.pow(f - targetFreq, 2) / 0.14);
+        const harmonicPeak = Math.exp(-Math.pow(f - (targetFreq + 0.65), 2) / 0.18);
+        const absorption = Math.min(0.998, coupling * (0.96 * mainPeak + 0.72 * harmonicPeak - 0.25 * mainPeak * harmonicPeak));
+        if (absorption > maxAbs) maxAbs = absorption;
+
+        const py = h - 18 - absorption * (h - 34);
+        if (px === 0) simCtx.moveTo(px, py);
+        else simCtx.lineTo(px, py);
+      }
+
+      simCtx.strokeStyle = '#FF4D1C';
+      simCtx.lineWidth = 2.5;
+      simCtx.stroke();
+
+      simCtx.lineTo(w, h - 18);
+      simCtx.lineTo(0, h - 18);
+      simCtx.closePath();
+      const grad = simCtx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(255, 77, 28, 0.36)');
+      grad.addColorStop(1, 'rgba(255, 77, 28, 0.0)');
+      simCtx.fillStyle = grad;
+      simCtx.fill();
+
+      simCtx.fillStyle = 'rgba(245, 245, 247, 0.55)';
+      simCtx.font = '10px "JetBrains Mono", monospace';
+      simCtx.fillText('0.5 THz', 8, h - 5);
+      simCtx.fillText('1.75 THz', w * 0.44, h - 5);
+      simCtx.fillText('3.0 THz', w - 46, h - 5);
+
+      peakBadge.textContent = `A(ω) = ${(maxAbs * 100).toFixed(1)}%`;
+    }
+
+    freqSlider.addEventListener('input', drawThzSpectrum);
+    couplingSlider.addEventListener('input', drawThzSpectrum);
+    window.addEventListener('resize', drawThzSpectrum);
+    setTimeout(drawThzSpectrum, 120);
+
+    // 8. CLIPBOARD COPY & MODAL CONTROLS
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2800);
+    }
+
+    function copyEmailAddress() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'walidamanat07@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied: walidamanat07@gmail.com');
+    }
+
+    const cvModal = document.getElementById('cv-modal');
+    function openCvModal() {
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+    }
+    function closeCvModal() {
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+    }
+    cvModal.addEventListener('click', (e) => {
+      if (e.target === cvModal) closeCvModal();
+    });
+  </script>
+</body>
+</html>
